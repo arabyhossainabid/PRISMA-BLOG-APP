@@ -8,7 +8,6 @@
     // See also https://aka.ms/tsconfig/module
     "module": "ESNext",
     "moduleResolution": "node",
-    "ignoreDeprecations": "6.0",
     "target": "ES2023",
     "types": [],
     // For nodejs:
@@ -44,7 +43,6 @@
   ],
   "exclude": [
     "node_modules",
-    "dist",
-    "generated/prisma"
+    "dist"
   ]
 }

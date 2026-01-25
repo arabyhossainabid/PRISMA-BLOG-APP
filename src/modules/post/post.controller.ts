@@ -1,10 +1,10 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Request, RequestHandler, Response } from "express";
 import { postService } from "./post.service";
-import { PostStatus } from "../../../generated/prisma/enums";
+import { PostStatus } from "@prisma/client";
 import paginationSortingHelper from "../../helpers/paginationSortingHelper";
 import { UserRole } from "../../middlewares/auth";
 
-const createPost = async (req: Request, res: Response, next: NextFunction) => {
+const createPost: RequestHandler = async (req, res, next) => {
     try {
         const user = req.user;
         if (!user) {
@@ -20,7 +20,7 @@ const createPost = async (req: Request, res: Response, next: NextFunction) => {
 }
 
 
-const getAllPost = async (req: Request, res: Response) => {
+const getAllPost: RequestHandler = async (req, res) => {
     try {
         const { search } = req.query
         const searchString = typeof search === 'string' ? search : undefined
@@ -53,7 +53,7 @@ const getAllPost = async (req: Request, res: Response) => {
     }
 }
 
-const getPostById = async (req: Request, res: Response) => {
+const getPostById: RequestHandler = async (req, res) => {
     try {
         const { postId } = req.params;
         if (!postId) {
@@ -69,7 +69,7 @@ const getPostById = async (req: Request, res: Response) => {
     }
 }
 
-const getMyPosts = async (req: Request, res: Response) => {
+const getMyPosts: RequestHandler = async (req, res) => {
     try {
         const user = req.user;
         if (!user) {
@@ -87,7 +87,7 @@ const getMyPosts = async (req: Request, res: Response) => {
     }
 }
 
-const updatePost = async (req: Request, res: Response, next: NextFunction) => {
+const updatePost: RequestHandler = async (req, res, next) => {
     try {
         const user = req.user;
         if (!user) {
@@ -103,7 +103,7 @@ const updatePost = async (req: Request, res: Response, next: NextFunction) => {
     }
 }
 
-const deletePost = async (req: Request, res: Response) => {
+const deletePost: RequestHandler = async (req, res) => {
     try {
         const user = req.user;
         if (!user) {
@@ -123,7 +123,7 @@ const deletePost = async (req: Request, res: Response) => {
     }
 }
 
-const getStats = async (req: Request, res: Response) => {
+const getStats: RequestHandler = async (req, res) => {
     try {
         const result = await postService.getStats();
         res.status(200).json(result)

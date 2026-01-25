@@ -1,4 +1,4 @@
-import { commentStatus } from "../../../../generated/prisma/enums";
+import { commentStatus } from "@prisma/client";
 import { prisma } from "../../../lib/prisma";
 
 

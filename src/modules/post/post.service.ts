@@ -1,5 +1,4 @@
-import { commentStatus, Post, PostStatus } from "../../../generated/prisma/client";
-import { PostWhereInput } from "../../../generated/prisma/models";
+import { commentStatus, Post, PostStatus, Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 
 const createPost = async (data: Omit<Post, 'id' | 'createdAt' | 'updatedAt' | 'authorId'>, userId: string) => {
@@ -35,7 +34,7 @@ const getAllPost = async ({
     sortBy: string,
     sortOrder: string
 }) => {
-    const andConditions: PostWhereInput[] = []
+    const andConditions: Prisma.PostWhereInput[] = []
 
     if (search) {
         andConditions.push({
@@ -120,7 +119,7 @@ const getAllPost = async ({
 }
 
 const getPostById = async (postId: string) => {
-    return await prisma.$transaction(async (tx) => {
+    return await prisma.$transaction(async (tx: any) => {
         await tx.post.update({
             where: {
                 id: postId
@@ -272,7 +271,7 @@ const deletePost = async (postId: string, authorId: string, isAdmin: boolean) =>
 }
 
 const getStats = async () => {
-    return await prisma.$transaction(async (tx) => {
+    return await prisma.$transaction(async (tx: any) => {
         const [totalPosts, publlishedPosts, draftPosts, archivedPosts, totalComments, approvedComment, totalUsers, adminCount, userCount, totalViews] =
             await Promise.all([
                 await tx.post.count(),
